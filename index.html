@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ICT Grade 10 — Quick Recap (All Units)</title>
+<style>
+  @font-face {
+    font-family: 'Malithi Web';
+    src: url('https://cdn.jsdelivr.net/gh/sil-lk/fonts@main/webfonts/malithi-web-bold.woff2') format('woff2'); /* Malithi Bold for titles/strong */
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Malithi Web';
+    src: url('https://cdn.jsdelivr.net/gh/sil-lk/fonts@main/webfonts/malithi-web-regular.woff2') format('woff2'); /* Malithi Regular for body text */
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+  /* Updated colorful theme CSS */
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #f0f8ff, #e6e6fa); /* Light gradient background */
+    color: #333;
+    min-height: 100vh;
+    overflow-x: hidden; /* Hide horizontal scrollbar from floating elements */
+  }
+  .lang-sinhala { font-family: 'Malithi Web', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .lang-sinhala h1, .lang-sinhala .unitTitle, .lang-sinhala strong, .lang-sinhala .score { font-weight: bold; }
+
+  h1 { margin: 0 0 12px; font-size: 1.8rem; color: #1e3a8a; }
+  .topbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; padding: 10px; background: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); }
+  input[name="student"] { padding: 10px; border-radius: 8px; border: 1px solid #c0c0c0; width: 100%; max-width: 250px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .card { background: #ffffff; border-radius: 15px; padding: 15px; box-shadow: 0 8px 30px rgba(30, 60, 138, 0.08); transition: transform 0.2s; }
+  .card:hover { transform: translateY(-3px); }
+  .unitHead { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 2px solid #e0f7fa; padding-bottom: 8px; margin-bottom: 10px; }
+  .unitTitle { font-weight: 800; color: #00796b; font-size: 1.1rem; }
+  .vehicleRow { margin: 8px 0; display: flex; gap: 10px; flex-wrap: wrap; }
+  
+  /* Floating animation for in-card hints */
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+    100% { transform: translateY(0px); }
+  }
+  .vehicle, .animal, .toy { 
+    cursor: pointer; padding: 8px 12px; border-radius: 20px; border: 1px solid #b2dfdb; 
+    background: #e0f2f1; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); transition: all 0.2s; 
+    font-size: 1.1rem; line-height: 1; 
+    animation: float 3s ease-in-out infinite; /* Local animation for hint icons */
+  }
+  .vehicle:hover, .animal:hover, .toy:hover { background: #c8e6c9; border-color: #a5d6a7; animation: none; }
+  .vehicle .small, .animal .small, .toy .small { margin-left: 6px; font-size: 0.8rem; color: #004d40; }
+
+  .hint { font-size: .95rem; color: #004d40; background: #e0f2f1; padding: 8px; border-radius: 8px; margin-top: 8px; min-height: 1.2rem; border-left: 4px solid #00796b; }
+  .questions { margin-top: 10px; }
+  .q { margin: 10px 0; padding: 12px; border-left: 5px solid #3b82f6; background: #f7f9ff; border-radius: 8px; transition: background 0.2s; }
+  .q:hover { background: #edf4ff; }
+  .q label { display: block; margin: 6px 0; cursor: pointer; padding: 4px 0; }
+  .q input[type="radio"] { margin-right: 8px; accent-color: #3b82f6; }
+  .controls { display: flex; gap: 10px; align-items: center; margin-top: 15px; }
+  .btn { background: #3b82f6; color: #fff; border: 0; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.2s, transform 0.2s; }
+  .btn:hover { background: #2563eb; transform: translateY(-1px); }
+  .btn.secondary { background: #6b7280; }
+  .btn.secondary:hover { background: #4b5563; }
+  .score { font-weight: 800; color: #059669; font-size: 1.1rem; }
+  .overall { margin-top: 20px; padding: 15px; background: #e6ffed; border-radius: 12px; border: 1px solid #a7f3d0; }
+  .small { font-size: .9rem; color: #555; }
+  .explanation { margin-top: 8px; padding: 8px; background: #fffde7; border: 1px solid #f9fbb2; border-radius: 6px; font-size: 0.9rem; color: #5a5a02; }
+  footer { margin-top: 25px; color: #777; font-size: .85rem; text-align: center; }
+
+  /* Language Toggle Switch */
+  .switch { position: relative; display: inline-block; width: 60px; height: 34px; margin-left: 10px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+  .slider:before { position: absolute; content: "En"; height: 26px; width: 26px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #3b82f6; }
+  input:checked + .slider { background-color: #3b82f6; }
+  input:checked + .slider:before { transform: translateX(26px); content: "සිං"; color: #3b82f6; } /* Sinhala */
+
+  /* NEW: Global Floating Icons (Toys/Animals) */
+  .float-icon, .falling-gadget {
+    position: fixed;
+    font-size: 2rem;
+    z-index: 1000; /* Above all content */
+    opacity: 0.8;
+    pointer-events: none; /* Ignore clicks */
+  }
+
+  /* Floating Animation (Slower and more gentle) */
+  .float-icon {
+    animation: gentleFloat 5s ease-in-out infinite;
+  }
+  @keyframes gentleFloat {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+  }
+
+  /* NEW: Falling Gadget Animation */
+  .falling-gadget {
+    animation: fall 10s linear infinite;
+    transform: translateY(-100vh); /* Start off-screen */
+  }
+  @keyframes fall {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  @media (max-width:640px){ .topbar{flex-direction:column;align-items:flex-start} }
+</style>
+</head>
+<body class="lang-english">
+
+<h1>ICT Grade 10 — Quick Recap (All Units)</h1>
+<p class="small lang-en-text">Five quick questions per unit (Units 1–9). Click the floating animals/toys for a hint. Correct answers and explanations show when you submit a unit. Based on the uploaded book.</p>
+<p class="small lang-si-text" style="display:none;">විෂය ඒකක 9ම ආවරණය වන පරිදි, එක් ඒකකයකට ඉක්මන් ප්‍රශ්න පහක් (5). ඉඟි සඳහා පාවෙන සතුන්/සෙල්ලම් බඩු ක්ලික් කරන්න. ඒකකයක් ඉදිරිපත් කළ විට නිවැරදි පිළිතුරු සහ පැහැදිලි කිරීම් පෙන්වයි. උඩුගත කළ පොත මත පදනම් වේ.</p>
+
+<div class="topbar">
+  <label class="lang-en-text"><strong>Your name</strong></label>
+  <label class="lang-si-text" style="display:none;"><strong>ඔබේ නම</strong></label>
+  <input name="student" id="studentName" placeholder="Type your name / ඔබේ නම ටයිප් කරන්න" />
+
+  <div style="display:flex; align-items:center;">
+    <span class="small lang-en-text">Language:</span>
+    <span class="small lang-si-text" style="display:none;">භාෂාව:</span>
+    <label class="switch">
+      <input type="checkbox" id="langToggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+  <div style="flex:1"></div>
+  <button class="btn" id="printBtn"><span class="lang-en-text">Print</span><span class="lang-si-text" style="display:none;">මුද්‍රණය</span></button>
+  <button class="btn secondary" id="saveBtn"><span class="lang-en-text">Save answers</span><span class="lang-si-text" style="display:none;">පිළිතුරු සුරකින්න</span></button>
+  <div style="min-width:140px;text-align:right">
+    <span class="small lang-en-text">Overall score: </span><span class="small lang-si-text" style="display:none;">සමස්ත ලකුණු: </span>
+    <span id="overallScore" class="score">0 / 45</span>
+  </div>
+</div>
+
+<div class="grid" id="unitsGrid">
+  </div>
+
+<div class="overall" id="overallFeedback">
+  <strong class="lang-en-text">Instructions:</strong>
+  <strong class="lang-si-text" style="display:none;">උපදෙස්:</strong>
+  <span class="lang-en-text">Answer the 5 questions in a unit and press that unit's <em>Submit</em> to see correct answers and unit score. Click the floating animals/toys for clues. Use <em>Save answers</em> to download your answers and scores.</span>
+  <span class="lang-si-text" style="display:none;">ඒකකයක ඇති ප්‍රශ්න 5ට පිළිතුරු දී, නිවැරදි පිළිතුරු සහ ලකුණු බැලීමට <em>Submit</em> ඔබන්න. ඉඟි සඳහා පාවෙන සතුන්/සෙල්ලම් බඩු ක්ලික් කරන්න. ඔබේ පිළිතුරු සහ ලකුණු බාගත කිරීමට <em>Save answers</em> භාවිතා කරන්න.</span>
+</div>
+
+<footer>
+  <div class="lang-en-text">Source: ICT Grade 10 — English PDF (uploaded). Units cover: Information & Communication Technology; Fundamentals of a Computer System; Data Representation; Logic Gates; Operating Systems; Word Processing; Electronic Spreadsheet; Electronic Presentations; Database.</div>
+  <div class="lang-si-text" style="display:none;">මූලාශ්‍රය: තොරතුරු හා සන්නිවේදන තාක්ෂණය 10 ශ්‍රේණිය — ඉංග්‍රීසි PDF (උඩුගත කරන ලදී). ඒකක ආවරණය: තොරතුරු හා සන්නිවේදන තාක්ෂණය; පරිගණක පද්ධතියක මූලිකාංග; දත්ත නිරූපණය; තර්ක ද්වාර; මෙහෙයුම් පද්ධති; වචන සැකසීම; ඉලෙක්ට්‍රොනික පැතුරුම්පත; ඉලෙක්ට්‍රොනික ඉදිරිපත් කිරීම්; දත්ත සමුදාය.</div>
+</footer>
+
+<script>
+/* ====== Unit / question data (5 Q per unit) - Bilingual with Explanations ====== */
+const units = [
+  { id:1, titleEn: "Unit 1 — Information & Communication Technology", titleSi: "ඒකකය 1 — තොරතුරු හා සන්නිවේදන තාක්ෂණය", hintAnimals:['🐶','🧸'],
+    qs: [
+      {qEn:"What does ICT stand for?", qSi:"ICT යන්නෙහි තේරුම කුමක්ද?",
+       aEn:["Internet Communication Technology","Information & Communication Technology","Internal Computer Transfer"], aSi:["අන්තර්ජාල සන්නිවේදන තාක්ෂණය","තොරතුරු හා සන්නිවේදන තාක්ෂණය","අභ්‍යන්තර පරිගණක හුවමාරුව"], correct:1,
+       explanationEn:"ICT is an acronym for Information and Communication Technology, covering all digital technologies that assist in the creation, storage, exchange, and use of information.",
+       explanationSi:"ICT යනු තොරතුරු හා සන්නිවේදන තාක්ෂණය සඳහා කෙටි යෙදුමකි. එය තොරතුරු නිර්මාණය, ගබඩා කිරීම, හුවමාරු කිරීම සහ භාවිතය සඳහා උපකාර වන සියලුම ඩිජිටල් තාක්ෂණයන් ආවරණය කරයි."},
+      {qEn:"Which is NOT an example of ICT application in daily life?", qSi:"එදිනෙදා ජීවිතයේදී ICT යෙදවීමකට උදාහරණයක් නොවන දේ කුමක්ද?",
+       aEn:["E-government portals","Handwritten letters only","Online learning platforms"], aSi:["ඊ-රාජ්‍ය ද්වාර","අත් අකුරින් ලියූ ලිපි පමණක්","මාර්ගගත ඉගෙනුම් වේදිකා"], correct:1,
+       explanationEn:"Handwritten letters, by themselves, do not involve digital technology or electronic communication, which is central to ICT.",
+       explanationSi:"අත් අකුරින් ලියූ ලිපිවල ඩිජිටල් තාක්ෂණය හෝ ඉලෙක්ට්‍රොනික සන්නිවේදනය ඇතුළත් නොවන අතර, එය ICT හි මූලික අංගය නොවේ."},
+      {qEn:"Which quality is important for information? (choose best)", qSi:"තොරතුරු සඳහා වැදගත් වන ගුණාංගය කුමක්ද? (වඩාත් සුදුසු දේ තෝරන්න)",
+       aEn:["Timeliness","Length","Colorfulness"], aSi:["කාලෝචිත බව","දිග","වර්ණවත් බව"], correct:0,
+       explanationEn:"Information must be timely (available when needed) and accurate to be useful and reliable.",
+       explanationSi:"තොරතුරු ප්‍රයෝජනවත් සහ විශ්වාසදායක වීමට නම් කාලෝචිත (අවශ්‍ය වූ විට ලබා ගත හැකි) සහ නිවැරදි විය යුතුය."},
+      {qEn:"Which is used to exchange information electronically?", qSi:"තොරතුරු ඉලෙක්ට්‍රොනිකව හුවමාරු කිරීමට භාවිතා කරන්නේ කුමක්ද?",
+       aEn:["Books","Internet","Chalkboard"], aSi:["පොත්","අන්තර්ජාලය","කළු ලෑල්ල"], correct:1,
+       explanationEn:"The Internet is the fundamental network used for electronic exchange of vast amounts of information via various ICT tools like email and web services.",
+       explanationSi:"විද්‍යුත් තැපෑල සහ වෙබ් සේවා වැනි විවිධ ICT මෙවලම් හරහා විශාල තොරතුරු ප්‍රමාණයක් ඉලෙක්ට්‍රොනිකව හුවමාරු කිරීම සඳහා අන්තර්ජාලය මූලික ජාලය ලෙස භාවිතා වේ."},
+      {qEn:"An example of ICT in education is:", qSi:"අධ්‍යාපනයේ ICT සඳහා උදාහරණයක් නම්:",
+       aEn:["Educational videos","Only pen and paper","Manual filing cabinets"], aSi:["අධ්‍යාපනික වීඩියෝ","පෑන සහ කඩදාසි පමණක්","අතින් ක්‍රියාත්මක වන ලිපිගොනු කැබිනට්"], correct:0,
+       explanationEn:"Educational videos (e-learning resources) are a primary example of using digital media to enhance the learning process.",
+       explanationSi:"අධ්‍යාපනික වීඩියෝ (ඊ-ඉගෙනුම් සම්පත්) යනු ඉගෙනුම් ක්‍රියාවලිය වැඩි දියුණු කිරීම සඳහා ඩිජිටල් මාධ්‍ය භාවිතා කිරීමේ මූලික උදාහරණයකි."},
+    ]
+  },
+  { id:2, titleEn: "Unit 2 — Fundamentals of a Computer System", titleSi: "ඒකකය 2 — පරිගණක පද්ධතියක මූලිකාංග", hintAnimals:['🐱','🚂'],
+    qs: [
+      {qEn:"The part that executes instructions is called:", qSi:"උපදෙස් ක්‍රියාත්මක කරන කොටස හඳුන්වන්නේ:",
+       aEn:["Monitor","Central Processing Unit (CPU)","Printer"], aSi:["මොනිටරය","මධ්‍යම සැකසුම් ඒකකය (CPU)","මුද්‍රණ යන්ත්‍රය"], correct:1,
+       explanationEn:"The CPU is the 'brain' of the computer, responsible for executing instructions and performing calculations.",
+       explanationSi:"CPU යනු උපදෙස් ක්‍රියාත්මක කිරීම සහ ගණනය කිරීම් සිදු කිරීම සඳහා වගකිව යුතු පරිගණකයේ 'මොළය' වේ."},
+      {qEn:"Which is volatile memory?", qSi:"නශ්‍ය මතකය (volatile memory) යනු කුමක්ද?", // CORRECTED TRANSLATION
+       aEn:["Hard disk","RAM","CD-ROM"], aSi:["දෘඪ තැටිය","RAM","CD-ROM"], correct:1,
+       explanationEn:"RAM (Random Access Memory) is volatile, meaning data is lost when the power is turned off. Hard disks and CD-ROMs are non-volatile.",
+       explanationSi:"RAM (Random Access Memory) නශ්‍ය වේ, එයින් අදහස් වන්නේ බලය විසන්ධි වූ විට දත්ත නැති වී යන බවයි. දෘඪ තැටි සහ CD-ROM නශ්‍ය නොවේ."}, // UPDATED EXPLANATION
+      {qEn:"Which device is an input device?", qSi:"ආදාන උපකරණයක් (input device) වන්නේ කුමන උපාංගයද?",
+       aEn:["Keyboard","Speaker","Monitor"], aSi:["යතුරු පුවරුව","ස්පීකරය","මොනිටරය"], correct:0,
+       explanationEn:"A Keyboard is used to enter data or commands into the computer, making it an input device. Speakers and Monitors are output devices.",
+       explanationSi:"යතුරු පුවරුව දත්ත හෝ විධාන පරිගණකයට ඇතුළු කිරීමට භාවිතා කරයි, එබැවින් එය ආදාන උපාංගයකි. ස්පීකර් සහ මොනිටරය ප්‍රතිදාන උපාංග වේ."},
+      {qEn:"Supercomputers are mainly used for:", qSi:"සුපිරි පරිගණක ප්‍රධාන වශයෙන් භාවිතා කරන්නේ:",
+       aEn:["Simple text editing","Complex scientific calculations","Only gaming"], aSi:["සරල පෙළ සංස්කරණය","සංකීර්ණ විද්‍යාත්මක ගණනය කිරීම්","ක්‍රීඩා සඳහා පමණක්"], correct:1,
+       explanationEn:"Supercomputers are designed for very high-level computation, essential for complex scientific calculations like weather forecasting and advanced simulations.",
+       explanationSi:"සුපිරි පරිගණක නිර්මාණය කර ඇත්තේ ඉතා ඉහළ මට්ටමේ ගණනය කිරීම් සඳහා වන අතර, සංකීර්ණ විද්‍යාත්මක ගණනය කිරීම් (කාලගුණ අනාවැකි වැනි) සඳහා අත්‍යවශ්‍ය වේ."},
+      {qEn:"Which identifies a computer uniquely in a network?", qSi:"ජාලයක් තුළ පරිගණකයක් අනන්‍යව හඳුනා ගන්නේ කුමක් මගින්ද?",
+       aEn:["IP address","Font size","Battery level"], aSi:["IP ලිපිනය","අකුරු ප්‍රමාණය","බැටරි මට්ටම"], correct:0,
+       explanationEn:"The IP (Internet Protocol) address is a unique identifier assigned to a device connected to a network, allowing it to communicate with other devices.",
+       explanationSi:"IP (අන්තර්ජාල ප්‍රොටෝකෝලය) ලිපිනය යනු ජාලයකට සම්බන්ධ උපාංගයකට පවරන ලද අනන්‍ය හඳුනාගැනීමකි, එමඟින් එයට වෙනත් උපාංග සමඟ සන්නිවේදනය කිරීමට ඉඩ සලසයි."},
+    ]
+  },
+  { id:3, titleEn: "Unit 3 — Data Representation Methods", titleSi: "ඒකකය 3 — දත්ත නිරූපණ ක්‍රම", hintAnimals:['🐵','🧸'],
+    qs: [
+      {qEn:"What is the smallest unit of data?", qSi:"දත්ත වල කුඩාම ඒකකය කුමක්ද?",
+       aEn:["Byte","Bit","Nibble"], aSi:["බයිට්","බිට්","නිබල්"], correct:1,
+       explanationEn:"A Bit (Binary Digit) is the smallest unit of data, representing a single binary value (0 or 1).",
+       explanationSi:"බිට් (ද්විමය ඉලක්කම) යනු දත්ත වල කුඩාම ඒකකය වන අතර එය තනි ද්විමය අගයක් (0 හෝ 1) නියෝජනය කරයි."},
+      {qEn:"How many bits in a byte?", qSi:"බයිටයක බිටු කීයක් තිබේද?",
+       aEn:["8","4","16"], aSi:["8","4","16"], correct:0,
+       explanationEn:"A Byte consists of 8 bits. This is the basic unit used for measuring data storage.",
+       explanationSi:"බයිටයක් බිටු 8 කින් සමන්විත වේ. මෙය දත්ත ගබඩා කිරීම මැනීම සඳහා භාවිතා කරන මූලික ඒකකයයි."},
+      {qEn:"Binary digits are:", qSi:"ද්විමය ඉලක්කම් (Binary digits) යනු:",
+       aEn:["0 and 1","A and B","True and False"], aSi:["0 සහ 1","A සහ B","True සහ False"], correct:0,
+       explanationEn:"Binary digits are the two values used in the binary system: 0 and 1 (0=off/false, 1=on/true).",
+       explanationSi:"ද්විමය ඉලක්කම් යනු ද්විමය පද්ධතියේ භාවිතා කරන අගයන් දෙකයි: 0 සහ 1 (0=off/false, 1=on/true)."},
+      {qEn:"Which is base-16 system?", qSi:"පාදම-16 පද්ධතිය (base-16 system) යනු කුමක්ද?",
+       aEn:["Decimal","Hexadecimal","Binary"], aSi:["දශම","ෂඩ් දශම","ද්විමය"], correct:1,
+       explanationEn:"Hexadecimal is the base-16 number system, using digits 0-9 and letters A-F to represent 16 different values.",
+       explanationSi:"ෂඩ් දශම යනු පාදම-16 සංඛ්‍යා පද්ධතියයි, එය ඩිජිට් 0-9 සහ A-F අකුරු 16ක් විවිධ අගයන් නියෝජනය කිරීමට භාවිතා කරයි."},
+      {qEn:"RGB values represent:", qSi:"RGB අගයන් නියෝජනය කරන්නේ:",
+       aEn:["Colors","Fonts","File types"], aSi:["වර්ණ","අකුරු","ගොනු වර්ග"], correct:0,
+       explanationEn:"RGB stands for Red, Green, and Blue, and their numerical values are used to represent all colors displayed on a digital screen.",
+       explanationSi:"RGB යන්නෙන් රතු, කොළ සහ නිල් අදහස් වන අතර, ඩිජිටල් තිරයක පෙන්වන සියලුම වර්ණ නියෝජනය කිරීමට ඒවායේ සංඛ්‍යාත්මක අගයන් භාවිතා කරයි."},
+    ]
+  },
+  { id:4, titleEn: "Unit 4 — Logic Gates & Boolean Functions", titleSi: "ඒකකය 4 — තර්ක ද්වාර හා බූලීය ශ්‍රිත", hintAnimals:['🦊','🚗'],
+    qs: [
+      {qEn:"Which gate outputs 1 only if both inputs are 1?", qSi:"යෙදවුම් දෙකම 1 නම් පමණක් 1 ප්‍රතිදානය කරන ද්වාරය කුමක්ද?",
+       aEn:["OR","AND","NOT"], aSi:["OR","AND","NOT"], correct:1,
+       explanationEn:"The AND gate is a basic logic gate that performs logical conjunction, outputting TRUE (1) only when all inputs are TRUE (1).",
+       explanationSi:"AND ද්වාරය යනු තර්ක සංයෝජනය සිදු කරන මූලික තර්ක ද්වාරයකි. එහිදී සියලුම යෙදවුම් TRUE (1) වූ විට පමණක් ප්‍රතිදානය TRUE (1) වේ."},
+      {qEn:"Which gate inverts its input?", qSi:"එහි යෙදවුම ප්‍රතිවර්තනය කරන (inverts) ද්වාරය කුමක්ද?",
+       aEn:["NOT","AND","XOR"], aSi:["NOT","AND","XOR"], correct:0,
+       explanationEn:"The NOT gate (inverter) outputs the opposite of its single input. If the input is 1, the output is 0, and vice versa.",
+       explanationSi:"NOT ද්වාරය (ප්‍රතිවර්තකය) එහි තනි යෙදවුමේ ප්‍රතිවිරුද්ධය ප්‍රතිදානය කරයි. යෙදවුම 1 නම්, ප්‍රතිදානය 0 වේ, අනෙක් අතටද එසේම වේ."},
+      {qEn:"XOR gate outputs 1 when:", qSi:"XOR ද්වාරය 1 ප්‍රතිදානය කරන්නේ කවදාද?",
+       aEn:["Inputs equal","Exactly one input is 1","Both inputs 0"], aSi:["යෙදවුම් සමාන නම්","හරියටම එක් යෙදවුමක් 1 නම්","යෙදවුම් දෙකම 0 නම්"], correct:1,
+       explanationEn:"The XOR (Exclusive OR) gate outputs 1 if the inputs are different, and 0 if the inputs are the same. (i.e., exactly one input is 1).",
+       explanationSi:"XOR (Exclusive OR) ද්වාරය මගින් යෙදවුම් වෙනස් නම් 1 ක් ද, යෙදවුම් සමාන නම් 0 ක් ද ප්‍රතිදානය කරයි. (එනම්, හරියටම එක් යෙදවුමක් 1 නම්)."},
+      {qEn:"Boolean values are usually:", qSi:"බූලීය අගයන් සාමාන්‍යයෙන්:",
+       aEn:["0 and 1","A and B","Yes and No (text)"], aSi:["0 සහ 1","A සහ B","Yes සහ No (පෙළ)"], correct:0,
+       explanationEn:"In computing and logic, Boolean values are represented by 0 and 1 (False and True).",
+       explanationSi:"පරිගණකකරණය සහ තර්කය තුළ, බූලීය අගයන් 0 සහ 1 (False සහ True) මගින් නිරූපණය කෙරේ."},
+      {qEn:"Combining gates builds:", qSi:"ද්වාර එකතු කිරීමෙන් තනන්නේ:",
+       aEn:["Circuits","Paper forms","Monitors"], aSi:["පරිපථ","කඩදාසි පෝරම","මොනිටර"], correct:0,
+       explanationEn:"Logic gates are the building blocks of digital electronic circuits, which perform complex digital functions.",
+       explanationSi:"තර්ක ද්වාර යනු සංකීර්ණ ඩිජිටල් කාර්යයන් ඉටු කරන ඩිජිටල් ඉලෙක්ට්‍රොනික පරිපථවල මූලික අංගයන්ය."},
+    ]
+  },
+  { id:5, titleEn: "Unit 5 — Operating Systems", titleSi: "ඒකකය 5 — මෙහෙයුම් පද්ධති", hintAnimals:['🐮','🏀'],
+    qs: [
+      {qEn:"The main role of an OS is to:", qSi:"මෙහෙයුම් පද්ධතියක (OS) ප්‍රධාන කාර්යභාරය කුමක්ද?",
+       aEn:["Manage hardware and software","Print documents","Edit videos"], aSi:["දෘඪාංග සහ මෘදුකාංග කළමනාකරණය කිරීම","ලේඛන මුද්‍රණය කිරීම","වීඩියෝ සංස්කරණය කිරීම"], correct:0,
+       explanationEn:"The Operating System (OS) is the master control program that manages all computer hardware and software resources.",
+       explanationSi:"මෙහෙයුම් පද්ධතිය (OS) යනු සියලුම පරිගණක දෘඪාංග සහ මෘදුකාංග සම්පත් කළමනාකරණය කරන ප්‍රධාන පාලන වැඩසටහන වන අතර, යෙදුම් සඳහා පදනමක් සපයයි."},
+      {qEn:"Which is an example of an OS?", qSi:"මෙහෙයුම් පද්ධතියකට උදාහරණයක් වන්නේ කුමක්ද?",
+       aEn:["Windows","Microsoft Word","JPEG"], aSi:["වින්ඩෝස්","මයික්‍රොසොෆ්ට් වර්ඩ්","JPEG"], correct:0,
+       explanationEn:"Windows (along with macOS, Linux, Android, etc.) is a widely used Operating System. Microsoft Word is application software, and JPEG is a file format.",
+       explanationSi:"වින්ඩෝස් (macOS, Linux, Android, ආදිය සමඟ) බහුලව භාවිතා වන මෙහෙයුම් පද්ධතියකි. Microsoft Word යනු යෙදුම් මෘදුකාංගයක් වන අතර JPEG යනු ගොනු ආකෘතියකි."},
+      {qEn:"OS that can handle many users simultaneously is called:", qSi:"එකවර පරිශීලකයන් කිහිප දෙනෙකුට හැසිරවිය හැකි OS එකක් හඳුන්වන්නේ:",
+       aEn:["Multi-user","Single-tasking","Offline"], aSi:["බහු-පරිශීලක","තනි-කාර්ය","නොබැඳි"], correct:0,
+       explanationEn:"A multi-user OS is designed to allow multiple users to access a single computer system simultaneously.",
+       explanationSi:"බහු-පරිශීලක මෙහෙයුම් පද්ධතියක් සැලසුම් කර ඇත්තේ පරිශීලකයන් කිහිප දෙනෙකුට එකවර තනි පරිගණක පද්ධතියකට ප්‍රවේශ වීමට ඉඩ දීම සඳහාය."},
+      {qEn:"Which provides a GUI?", qSi:"GUI (චිත්‍රක පරිශීලක අතුරු මුහුණත) සපයන්නේ කුමක්ද?",
+       aEn:["Operating System","Power supply","Mouse pad"], aSi:["මෙහෙයුම් පද්ධතිය","බල සැපයුම","මවුස් පෑඩ්"], correct:0,
+       explanationEn:"The Operating System provides the Graphical User Interface (GUI), which uses icons and menus instead of just text commands for user interaction.",
+       explanationSi:"මෙහෙයුම් පද්ධතිය මඟින් චිත්‍රක පරිශීලක අතුරු මුහුණත (GUI) සපයයි, එය පරිශීලක අන්තර්ක්‍රියා සඳහා පෙළ විධාන වෙනුවට අයිකන සහ මෙනු භාවිතා කරයි."},
+      {qEn:"Booting a computer means:", qSi:"පරිගණකයක් Boot කිරීම යනු:",
+       aEn:["Turning it on and starting OS","Erasing files","Printing a page"], aSi:["එය ක්‍රියාත්මක කර OS ආරම්භ කිරීම","ගොනු මකා දැමීම","පිටුවක් මුද්‍රණය කිරීම"], correct:0,
+       explanationEn:"Booting is the process of starting the computer and loading the Operating System into the computer's memory so it can be used.",
+       explanationSi:"Boot කිරීම යනු පරිගණකය ආරම්භ කිරීමේ ක්‍රියාවලිය වන අතර එය භාවිතා කිරීම සඳහා මෙහෙයුම් පද්ධතිය පරිගණකයේ මතකයට පූරණය කිරීමයි."},
+    ]
+  },
+  { id:6, titleEn: "Unit 6 — Word Processing", titleSi: "ඒකකය 6 — වචන සැකසීම", hintAnimals:['🐥','🧸'],
+    qs: [
+      {qEn:"To save a document, use which command?", qSi:"ලේඛනයක් සුරැකීමට, භාවිතා කරන විධානය කුමක්ද?",
+       aEn:["Ctrl + S","Ctrl + P","Alt + F4"], aSi:["Ctrl + S","Ctrl + P","Alt + F4"], correct:0,
+       explanationEn:"Ctrl + S is the standard keyboard shortcut for saving a document in most word processing software.",
+       explanationSi:"Ctrl + S යනු බොහෝ වචන සැකසීමේ මෘදුකාංගවල ලේඛනයක් සුරැකීම සඳහා වන සම්මත යතුරුපුවරු කෙටිමඟයි."},
+      {qEn:"Mail merge is used to:", qSi:"Mail merge භාවිතා කරන්නේ:",
+       aEn:["Create personalized letters from a data source","Draw pictures","Play audio"], aSi:["දත්ත මූලාශ්‍රයකින් පුද්ගලීකරණය කළ ලිපි නිර්මාණය කිරීමට","පින්තූර ඇඳීමට","ශ්‍රව්‍ය වාදනය කිරීමට"], correct:0,
+       explanationEn:"Mail merge combines a data source (like a list of names/addresses) with a main document (like a letter) to create multiple personalized documents.",
+       explanationSi:"Mail merge මගින් දත්ත මූලාශ්‍රයක් ප්‍රධාන ලේඛනයක් සමඟ ඒකාබද්ධ කර බහු පුද්ගලීකරණය කළ ලේඛන නිර්මාණය කරයි."},
+      {qEn:"Header and footer appear where?", qSi:"Header සහ footer දිස්වන්නේ කොතැනින්ද?",
+       aEn:["Top and bottom of pages","Only in the middle","On the taskbar"], aSi:["පිටු වල උඩින් සහ යටින්","මැද පමණක්","කාර්ය තීරුවේ (taskbar)"], correct:0,
+       explanationEn:"The header and footer are content placed at the top and bottom margins of pages, respectively.",
+       explanationSi:"Header සහ footer යනු පිළිවෙලින් පිටු වල උඩින් සහ යටින් මායිම්වල තබා ඇති අන්තර්ගතයයි."},
+      {qEn:"To change paragraph alignment, use the:", qSi:"ඡේද පෙළගැස්ම වෙනස් කිරීමට, භාවිතා කරන්නේ:",
+       aEn:["Formatting toolbar","Calculator","Zoom control"], aSi:["සැකසුම් මෙවලම් තීරුව (Formatting toolbar)","කැල්කියුලේටරය","Zoom පාලනය"], correct:0,
+       explanationEn:"Alignment tools (Left, Center, Right, Justify) are found in the Formatting toolbar or Ribbon section dedicated to paragraph settings.",
+       explanationSi:"පෙළගැස්වීමේ මෙවලම් සැකසුම් මෙවලම් තීරුවේ හෝ රිබන් කොටසේ සොයාගත හැකිය."},
+      {qEn:"Proofreading tools include:", qSi:"Proofreading මෙවලම් වලට ඇතුළත් වන්නේ:",
+       aEn:["Spellcheck and Thesaurus","Chart wizard","Slide sorter"], aSi:["අක්ෂර වින්‍යාස පරීක්ෂාව සහ Thesaurus","ප්‍රස්ථාර විශාරදයා","Slide sorter"], correct:0,
+       explanationEn:"Spellcheck and Thesaurus identify and correct spelling errors and provide synonyms, both assisting in proofreading and editing.",
+       explanationSi:"අක්ෂර වින්‍යාස පරීක්ෂාව සහ Thesaurus මඟින් අක්ෂර වින්‍යාස දෝෂ හඳුනාගෙන නිවැරදි කරයි, සහ සමාන පද සපයයි."},
+    ]
+  },
+  { id:7, titleEn: "Unit 7 — Electronic Spreadsheet", titleSi: "ඒකකය 7 — ඉලෙක්ට්‍රොනික පැතුරුම්පත", hintAnimals:['🐯','🧸'],
+    qs: [
+      {qEn:"Which symbol starts a formula?", qSi:"සූත්‍රයක් (formula) ආරම්භ වන්නේ කුමන සංකේතයෙන්ද?",
+       aEn:["=","#","$"], aSi:["=","#","$"], correct:0,
+       explanationEn:"In spreadsheet software like Microsoft Excel, all formulas must begin with an equal sign (=) to indicate a calculation will follow.",
+       explanationSi:"Microsoft Excel වැනි පැතුරුම්පත් මෘදුකාංග වල, සියලුම සූත්‍ර ගණනය කිරීමක් සිදුවන බව දැක්වීමට සමාන ලකුණකින් (=) ආරම්භ විය යුතුය."},
+      {qEn:"SUM function does what?", qSi:"SUM ශ්‍රිතය කරන්නේ කුමක්ද?",
+       aEn:["Adds numbers in a range","Counts blank cells","Finds the largest value"], aSi:["පරාසයක ඇති සංඛ්‍යා එකතු කරයි","හිස් සෛල ගණනය කරයි","විශාලතම අගය සොයා ගනී"], correct:0,
+       explanationEn:"The SUM function is used to calculate the total sum of a range of numbers in specified cells.",
+       explanationSi:"SUM ශ්‍රිතය භාවිතා කරනුයේ නිශ්චිත සෛල පරාසයක ඇති සංඛ්‍යාවල සම්පූර්ණ එකතුව ගණනය කිරීමටය."},
+      {qEn:"$A$1 is an example of:", qSi:"$A$1 යනු උදාහරණයකි:",
+       aEn:["Absolute reference","Relative reference","Range name"], aSi:["නිරපේක්ෂ යොමුව (Absolute reference)","සාපේක්ෂ යොමුව (Relative reference)","පරාස නම"], correct:0,
+       explanationEn:"Using dollar signs ($) locks both the column and row, making it an Absolute Reference, which does not change when copied to other cells.",
+       explanationSi:"ඩොලර් සලකුණු ($) භාවිතා කිරීමෙන් තීරුව සහ පේළිය යන දෙකම ස්ථාවර වන අතර, එය පිටපත් කරන විට වෙනස් නොවන නිරපේක්ෂ යොමුවක් බවට පත් කරයි."},
+      {qEn:"Fill handle is used to:", qSi:"Fill handle භාවිතා කරන්නේ:",
+       aEn:["Copy formulas by dragging","Open dialogs","Insert pictures"], aSi:["ඇදගෙන යාමෙන් සූත්‍ර පිටපත් කිරීමට","සංවාද විවෘත කිරීමට","පින්තූර ඇතුළු කිරීමට"], correct:0,
+       explanationEn:"The fill handle (the small square at the bottom-right corner of a cell) is used to quickly copy a formula or data pattern to adjacent cells.",
+       explanationSi:"Fill handle (සෛලයක පහළ දකුණු කෙළවරේ ඇති කුඩා කොටුව) සූත්‍රයක් හෝ දත්ත රටාවක් යාබද සෛල වෙත ඉක්මනින් පිටපත් කිරීමට භාවිතා කරයි."},
+      {qEn:"Which chart is good for percent distribution?", qSi:"ප්‍රතිශත ව්‍යාප්තිය (percent distribution) සඳහා හොඳ ප්‍රස්ථාරය කුමක්ද?",
+       aEn:["Pie chart","Line chart","Scatter plot"], aSi:["වෘත්ත ප්‍රස්ථාරය (Pie chart)","රේඛීය ප්‍රස්ථාරය (Line chart)","Scatter plot"], correct:0,
+       explanationEn:"A Pie chart is ideal for showing the parts of a whole, clearly illustrating the percentage distribution of different categories.",
+       explanationSi:"වෘත්ත ප්‍රස්ථාරයක් (Pie chart) යනු සමස්තයක කොටස් පෙන්වීම සඳහා වඩාත් සුදුසු වන අතර, ප්‍රතිශත ව්‍යාප්තිය පැහැදිලිව විදහා දක්වයි."},
+    ]
+  },
+  { id:8, titleEn: "Unit 8 — Electronic Presentations", titleSi: "ඒකකය 8 — ඉලෙක්ට්‍රොනික ඉදිරිපත් කිරීම්", hintAnimals:['🐼','🚲'],
+    qs: [
+      {qEn:"Slide transitions are:", qSi:"Slide transitions යනු:",
+       aEn:["Visual effects between slides","A type of printer","File compression"], aSi:["Slide අතර දෘශ්‍ය ප්‍රයෝග","මුද්‍රණ යන්ත්‍ර වර්ගයක්","ගොනු සම්පීඩනය"], correct:0,
+       explanationEn:"Slide transitions are the visual effects between slides that occur when you move from one slide to the next during a presentation.",
+       explanationSi:"Slide transitions යනු ඉදිරිපත් කිරීමකදී එක් Slide එකකින් තවත් Slide එකකට යන විට සිදුවන දෘශ්‍ය ප්‍රයෝග වේ."},
+      {qEn:"Which media can you insert into a slide?", qSi:"ඔබට Slide එකකට ඇතුළු කළ හැකි මාධ්‍යය කුමක්ද?",
+       aEn:["Image, audio, video","Only text","Only tables"], aSi:["රූප, ශ්‍රව්‍ය, වීඩියෝ","පෙළ පමණක්","වගු පමණක්"], correct:0,
+       explanationEn:"Presentation software allows users to embed or link various media types, including Image, audio, and video, to enhance the content.",
+       explanationSi:"ඉදිරිපත් කිරීමේ මෘදුකාංග මඟින් රූප, ශ්‍රව්‍ය සහ වීඩියෝ ඇතුළු විවිධ මාධ්‍ය වර්ග ඇතුළත් කිරීමට හෝ සම්බන්ධ කිරීමට පරිශීලකයන්ට ඉඩ සලසයි."},
+      {qEn:"Notes pane is used for:", qSi:"Notes pane භාවිතා කරන්නේ:",
+       aEn:["Speaker notes","Changing the theme color","Saving file"], aSi:["කථිකයාගේ සටහන්","තේමා වර්ණය වෙනස් කිරීම","ගොනුව සුරැකීම"], correct:0,
+       explanationEn:"The Notes pane is where the presenter can add private speaker notes to help them remember key points during the live presentation (hidden from the audience).",
+       explanationSi:"Notes pane යනු ඉදිරිපත් කරන්නාට සජීවී ඉදිරිපත් කිරීමේදී (ප්‍රේක්ෂකයන්ට නොපෙනේ) ප්‍රධාන කරුණු මතක තබා ගැනීමට උපකාර කිරීම සඳහා පුද්ගලික කථිකයාගේ සටහන් එක් කළ හැකි ස්ථානයයි."},
+      {qEn:"To present on a projector you use:", qSi:"ප්‍රොජෙක්ටරයකින් ඉදිරිපත් කිරීමට ඔබ භාවිතා කරන්නේ:",
+       aEn:["Slideshow mode","Edit mode","Layout mode"], aSi:["Slideshow mode","Edit mode","Layout mode"], correct:0,
+       explanationEn:"Slideshow mode displays the presentation in full-screen on the projector, enabling transitions and animations to run.",
+       explanationSi:"Slideshow mode මඟින් ඉදිරිපත් කිරීම ප්‍රොජෙක්ටරය මත සම්පූර්ණ තිරයෙන් පෙන්වනු ලබන අතර, සංක්‍රාන්ති (transitions) සහ සජීවිකරණ (animations) ක්‍රියාත්මක කිරීමට ඉඩ සලසයි."},
+      {qEn:"Animations are applied to:", qSi:"Animations යොදන්නේ:",
+       aEn:["Objects on a slide","File properties","Operating system"], aSi:["Slide එකක ඇති වස්තූන්","ගොනු ගුණාංග","මෙහෙයුම් පද්ධතිය"], correct:0,
+       explanationEn:"Animations are special visual effects applied to objects on a slide (text, pictures, charts, shapes).",
+       explanationSi:"Animations යනු Slide එකක ඇති වස්තූන්ට (පෙළ, පින්තූර, ප්‍රස්ථාර, හැඩතල වැනි) යොදන විශේෂ දෘශ්‍ය ප්‍රයෝග වේ."},
+    ]
+  },
+  { id:9, titleEn: "Unit 9 — Database", titleSi: "ඒකකය 9 — දත්ත සමුදාය", hintAnimals:['🦁','🎲'],
+    qs: [
+      {qEn:"A database stores data in:", qSi:"දත්ත සමුදායක් දත්ත ගබඩා කරන්නේ:",
+       aEn:["Tables","Slides","Cells only"], aSi:["වගු","Slide","කෝෂ පමණක්"], correct:0, // CORRECTED TRANSLATION
+       explanationEn:"Relational databases store and organize data in structured tables, composed of rows (records) and columns (fields).",
+       explanationSi:"Relational දත්ත සමුදා, පේළි (records) සහ තීරු (fields) වලින් සමන්විත ව්‍යුහගත වගු තුළ දත්ත ගබඩා කර සංවිධානය කරයි."},
+      {qEn:"A primary key must be:", qSi:"ප්‍රාථමික යතුරක් (primary key) විය යුත්තේ:",
+       aEn:["Unique for each record","Blank","Repeated"], aSi:["සෑම record එකකටම අනන්‍ය","හිස්","පුනරාවර්තනය වූ"], correct:0,
+       explanationEn:"A primary key is a field that uniquely identifies each record in a table, ensuring no two records are identical.",
+       explanationSi:"ප්‍රාථමික යතුරක් යනු වගුවක ඇති සෑම record එකක්ම අනන්‍ය ලෙස හඳුනා ගන්නා ක්ෂේත්‍රයක් වන අතර, records දෙකක් සමාන නොවන බව සහතික කරයි."},
+      {qEn:"Which is a database operation?", qSi:"දත්ත සමුදා මෙහෙයුමක් (database operation) වන්නේ කුමක්ද?",
+       aEn:["Querying","Printing only","Formatting text"], aSi:["විමසුම් (Querying)","මුද්‍රණය කිරීම පමණක්","පෙළ සැකසීම"], correct:0,
+       explanationEn:"Querying is the process of retrieving data from the database using a language like SQL, which is a core database operation.",
+       explanationSi:"විමසුම් (Querying) යනු SQL වැනි භාෂාවක් භාවිතයෙන් දත්ත සමුදායෙන් දත්ත ලබා ගැනීමේ ක්‍රියාවලිය වන අතර එය මූලික දත්ත සමුදා මෙහෙයුමකි."},
+      {qEn:"Relationship between tables uses:", qSi:"වගු අතර සම්බන්ධතා සඳහා භාවිතා කරන්නේ:",
+       aEn:["Primary and foreign keys","Slides and themes","Cells and charts"], aSi:["ප්‍රාථමික සහ විදේශීය යතුරු","Slide සහ themes","සෛල සහ ප්‍රස්ථාර"], correct:0,
+       explanationEn:"Relationships between tables are established by linking Primary keys in one table to Foreign keys in another.",
+       explanationSi:"වගු අතර සම්බන්ධතා ඇති කරනු ලබන්නේ එක් වගුවක ඇති ප්‍රාථමික යතුරු තවත් වගුවක ඇති විදේශීය යතුරු වෙත සම්බන්ධ කිරීමෙනි."},
+      {qEn:"Forms are used to:", qSi:"Forms භාවිතා කරන්නේ:",
+       aEn:["Enter data easily","Create charts","Edit images"], aSi:["දත්ත පහසුවෙන් ඇතුළු කිරීමට","ප්‍රස්ථාර නිර්මාණය කිරීමට","රූප සංස්කරණය කිරීමට"], correct:0,
+       explanationEn:"Forms provide a user-friendly graphical interface to view, enter, and modify data in the underlying tables.",
+       explanationSi:"Forms මඟින් යටින් ඇති වගු වල දත්ත බැලීම, ඇතුළත් කිරීම සහ වෙනස් කිරීම සඳහා පරිශීලක-හිතකාමී චිත්‍රක අතුරු මුහුණතක් සපයයි."},
+    ]
+  }
+];
+
+/* Global language state */
+let currentLang = 'english';
+
+/* Create unit cards */
+const unitsGrid = document.getElementById('unitsGrid');
+
+function renderUnits(lang) {
+    unitsGrid.innerHTML = ''; // Clear existing content
+    // Set class on body to control bilingual content visibility via CSS
+    document.body.className = 'lang-' + lang; 
+    
+    // Toggle global bilingual text elements based on language
+    document.querySelectorAll('.lang-en-text').forEach(el => el.style.display = lang === 'english' ? 'inline' : 'none');
+    document.querySelectorAll('.lang-si-text').forEach(el => el.style.display = lang === 'sinhala' ? 'inline' : 'none');
+
+    units.forEach(unit => {
+      const card = document.createElement('div'); card.className = 'card'; card.id = 'unit'+unit.id;
+      // header
+      const head = document.createElement('div'); head.className='unitHead';
+      const title = document.createElement('div'); title.className='unitTitle'; 
+      title.textContent = lang === 'english' ? unit.titleEn : unit.titleSi;
+      const info = document.createElement('div'); info.className='small'; 
+      info.textContent = lang === 'english' ? '5 Q - quick recap' : 'ප්‍රශ්න 5 - ඉක්මන් සාරාංශය';
+      head.appendChild(title); head.appendChild(info);
+      card.appendChild(head);
+
+      // animals / toys (clickable hints)
+      const animalRow = document.createElement('div'); animalRow.className='animalRow';
+      unit.hintAnimals.forEach((icon, idx) => {
+        const a = document.createElement('div'); a.className='animal'; 
+        a.innerHTML = icon + ' <span class="small">'+ (lang === 'english' ? 'Hint' : 'ඉඟිය') +'</span>';
+        a.title = lang === 'english' ? 'Click for a hint' : 'ඉඟියක් සඳහා ක්ලික් කරන්න';
+        a.addEventListener('click', ()=> {
+          const hintBox = card.querySelector('.hint');
+          // simple context-aware hint messages tailored to unit (bilingual)
+          const hints = {
+            1: {en: ['Think about internet, email and e-learning.','Information must be timely and accurate.'], si: ['අන්තර්ජාලය, විද්‍යුත් තැපෑල සහ ඊ-ඉගෙනුම් ගැන සිතන්න.','තොරතුරු කාලෝචිත හා නිවැරදි විය යුතුය.']},
+            2: {en: ['CPU executes instructions; RAM is temporary memory.','Input devices: keyboard, mouse, scanner.'], si: ['CPU උපදෙස් ක්‍රියාත්මක කරයි; RAM යනු තාවකාලික මතකයයි.','ආදාන උපාංග: යතුරු පුවරුව, මවුස්, ස්කෑනරය.']},
+            3: {en: ['Data is bits/bytes; colors use RGB values.','Binary uses 0 and 1; 8 bits = 1 byte.'], si: ['දත්ත යනු බිටු/බයිට් ය; වර්ණ සඳහා RGB අගයන් භාවිතා කරයි.','ද්විමය 0 සහ 1 භාවිතා කරයි; බිටු 8 = බයිටයක්.'],},
+            4: {en: ['AND requires both inputs = 1.','NOT flips the input bit.'], si: ['AND සඳහා යෙදවුම් දෙකම = 1 අවශ්‍ය වේ.','NOT යෙදවුම් බිටුව පෙරලයි.'],},
+            5: {en: ['OS manages hardware and software.','Examples: Windows, Linux, macOS.'], si: ['OS දෘඪාංග හා මෘදුකාංග කළමනාකරණය කරයි.','උදාහරණ: Windows, Linux, macOS.'],},
+            6: {en: ['Mail merge uses a data source to personalize letters.','Ctrl+S saves your document.'], si: ['Mail merge පුද්ගලීකරණය කළ ලිපි සඳහා දත්ත මූලාශ්‍රයක් භාවිතා කරයි.','Ctrl+S මඟින් ඔබේ ලේඛනය සුරකියි.'],},
+            7: {en: ['Formulas start with "=" and SUM adds numbers.','$ locks references (absolute).'], si: ['සූත්‍ර "=" වලින් ආරම්භ වන අතර SUM සංඛ්‍යා එකතු කරයි.','$ යොමු අගුළු දමයි (නිරපේක්ෂ).'],},
+            8: {en: ['Slides can include images, audio and video.','Use Presenter/Slideshow mode for presenting.'], si: ['Slide වලට රූප, ශ්‍රව්‍ය සහ වීඩියෝ ඇතුළත් කළ හැකිය.','ඉදිරිපත් කිරීම සඳහා Presenter/Slideshow mode භාවිතා කරන්න.'],},
+            9: {en: ['Databases store records in tables; primary keys are unique.','Queries retrieve data; forms help input.'], si: ['දත්ත සමුදා records වගු තුළ ගබඩා කරයි; primary key අනන්‍ය වේ.','Queries දත්ත ලබා ගනී; forms ආදානයට උපකාරී වේ.']}
+          };
+          const u = unit.id;
+          const selected = hints[u] && hints[u][lang === 'english' ? 'en' : 'si'] && hints[u][lang === 'english' ? 'en' : 'si'][idx] 
+                           ? hints[u][lang === 'english' ? 'en' : 'si'][idx] 
+                           : (lang === 'english' ? 'Think about the unit topics.' : 'ඒකකයේ මාතෘකා ගැන සිතන්න.');
+          hintBox.textContent = selected;
+        });
+        animalRow.appendChild(a);
+      });
+      card.appendChild(animalRow);
+
+      // hint box
+      const hint = document.createElement('div'); hint.className='hint'; hint.textContent = '';
+      card.appendChild(hint);
+
+      // questions
+      const qWrap = document.createElement('div'); qWrap.className='questions';
+      unit.qs.forEach((qq, qi)=>{
+        const qbox = document.createElement('div'); qbox.className='q';
+        // Dynamic numbering added here: 
+        qbox.innerHTML = `<div><strong>${unit.id}.${qi+1}</strong> ${lang === 'english' ? qq.qEn : qq.qSi}</div>`;
+        
+        const options = lang === 'english' ? qq.aEn : qq.aSi;
+        options.forEach((opt, oi)=>{
+          const id = `u${unit.id}q${qi}_o${oi}`;
+          const input = document.createElement('input'); 
+          input.type='radio'; input.name = `u${unit.id}q${qi}`; 
+          input.value = oi; input.id = id;
+          
+          const label = document.createElement('label'); 
+          label.htmlFor = id; 
+          label.textContent = opt;
+          label.prepend(input);
+          qbox.appendChild(label);
+        });
+        
+        // answer reveal placeholder
+        const ansReveal = document.createElement('div'); 
+        ansReveal.className='small'; 
+        ansReveal.style.marginTop='6px'; 
+        ansReveal.id = `u${unit.id}q${qi}_ans`;
+        qbox.appendChild(ansReveal);
+        
+        // explanation placeholder
+        const explanation = document.createElement('div');
+        explanation.className='explanation';
+        explanation.id = `u${unit.id}q${qi}_exp`;
+        explanation.style.display = 'none';
+        qbox.appendChild(explanation);
+        
+        qWrap.appendChild(qbox); 
+      });
+      card.appendChild(qWrap); 
+
+      // controls: submit, reset, unit score
+      const controls = document.createElement('div'); controls.className='controls';
+      const submit = document.createElement('button'); submit.className='btn'; 
+      submit.innerHTML = `<span class="lang-en-text" style="display:${lang === 'english' ? 'inline' : 'none'}">Submit Unit</span><span class="lang-si-text" style="display:${lang === 'sinhala' ? 'inline' : 'none'}">ඒකකය ඉදිරිපත් කරන්න</span>`;
+      
+      const reset = document.createElement('button'); reset.className='btn secondary'; 
+      reset.innerHTML = `<span class="lang-en-text" style="display:${lang === 'english' ? 'inline' : 'none'}">Reset Unit</span><span class="lang-si-text" style="display:${lang === 'sinhala' ? 'inline' : 'none'}">ඒකකය යළි පිහිටුවන්න</span>`;
+      
+      const scoreSpan = document.createElement('div'); scoreSpan.className='small'; scoreSpan.style.marginLeft='auto'; 
+      scoreSpan.innerHTML = (lang === 'english' ? 'Unit score: ' : 'ඒකක ලකුණු: ') + `<span id="u${unit.id}score" class="score">0 / 5</span>`;
+      
+      controls.appendChild(submit); controls.appendChild(reset); controls.appendChild(scoreSpan);
+      card.appendChild(controls);
+
+      // event listeners (Submit)
+      submit.addEventListener('click', ()=>{
+        let unitScore = 0;
+        unit.qs.forEach((qq, qi)=>{
+          const name = `u${unit.id}q${qi}`;
+          const chosen = document.querySelector('input[name="'+name+'"]:checked');
+          const ansDiv = document.getElementById(`u${unit.id}q${qi}_ans`);
+          const expDiv = document.getElementById(`u${unit.id}q${qi}_exp`);
+          const options = lang === 'english' ? qq.aEn : qq.aSi;
+          
+          // Show explanation
+          expDiv.style.display = 'block';
+          expDiv.textContent = lang === 'english' ? qq.explanationEn : qq.explanationSi;
+          
+          if (chosen){
+            const val = parseInt(chosen.value,10);
+            if (val === qq.correct){
+              unitScore++;
+              ansDiv.textContent = lang === 'english' ? 'Correct ✓' : 'නිවැරදි ✓';
+              ansDiv.style.color = '#0b6623';
+            } else {
+              ansDiv.innerHTML = (lang === 'english' ? 'Wrong ✗ — correct: ' : 'වැරදි ✗ — නිවැරදි: ') + `<strong>${options[qq.correct]}</strong>`;
+              ansDiv.style.color = '#8b0d0d';
+            }
+          } else {
+            ansDiv.innerHTML = (lang === 'english' ? 'No answer — correct: ' : 'පිළිතුරක් නැත — නිවැරදි: ') + `<strong>${options[qq.correct]}</strong>`;
+            ansDiv.style.color = '#8b0d0d';
+          }
+        });
+        document.getElementById('u'+unit.id+'score').textContent = unitScore + ' / 5';
+        updateOverall();
+      });
+
+      // event listeners (Reset)
+      reset.addEventListener('click', ()=>{
+        // clear radios and answers and unit score
+        unit.qs.forEach((qq, qi)=>{
+          const name = `u${unit.id}q${qi}`;
+          document.querySelectorAll('input[name="'+name+'"]').forEach(inp=> inp.checked = false);
+          document.getElementById(`u${unit.id}q${qi}_ans`).textContent = '';
+          document.getElementById(`u${unit.id}q${qi}_exp`).textContent = '';
+          document.getElementById(`u${unit.id}q${qi}_exp`).style.display = 'none';
+        });
+        document.getElementById('u'+unit.id+'score').textContent = '0 / 5';
+        updateOverall();
+      });
+
+      unitsGrid.appendChild(card);
+    });
+    // Restore the score display since it's global
+    updateOverall();
+}
+
+/* update overall score */
+function updateOverall(){
+  let total = 0;
+  units.forEach(u=>{
+    const scoreElement = document.getElementById('u'+u.id+'score');
+    if (scoreElement) {
+        const text = scoreElement.textContent;
+        const parts = text.split('/');
+        const got = parseInt(parts[0]) || 0;
+        total += got;
+    }
+  });
+  document.getElementById('overallScore').textContent = total + ' / 45';
+}
+
+/* Language Toggle Logic */
+document.getElementById('langToggle').addEventListener('change', (e) => {
+    currentLang = e.target.checked ? 'sinhala' : 'english';
+    renderUnits(currentLang);
+});
+
+
+/* Print and Save functionality (Updated for bilingual support) */
+document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+
+document.getElementById('saveBtn').addEventListener('click', ()=>{
+  const name = (document.getElementById('studentName').value || 'student').replace(/\s+/g,'_');
+  const lang = currentLang;
+  
+  let out = `ICT_G10_QuickRecap_Answers_${name}\n\n`;
+  out += (lang === 'english' ? 'Name: ' : 'නම: ') + (document.getElementById('studentName').value || '') + '\n\n';
+  
+  units.forEach(u=>{
+    out += (lang === 'english' ? u.titleEn : u.titleSi) + '\n';
+    u.qs.forEach((qq, qi)=>{
+      const name = `u${u.id}q${qi}`;
+      const chosen = document.querySelector('input[name="'+name+'"]:checked');
+      const options = lang === 'english' ? qq.aEn : qq.aSi;
+      const explanation = lang === 'english' ? qq.explanationEn : qq.explanationSi;
+      const correctOption = options[qq.correct];
+      const chosenText = chosen ? options[parseInt(chosen.value,10)] : (lang === 'english' ? '[no answer]' : '[පිළිතුරක් නැත]');
+      
+      const resultText = chosen && parseInt(chosen.value,10) === qq.correct ? (lang === 'english' ? 'Correct' : 'නිවැරදි') : (lang === 'english' ? 'Wrong' : 'වැරදි');
+      
+      out += `Q${qi+1}: ${chosenText} (${resultText} | Correct: ${correctOption})\n`;
+      out += (lang === 'english' ? 'Explanation: ' : 'පැහැදිලි කිරීම: ') + explanation + '\n';
+    });
+    out += (lang === 'english' ? 'Unit score: ' : 'ඒකක ලකුණු: ') + document.getElementById('u'+u.id+'score').textContent + '\n\n';
+  });
+  out += (lang === 'english' ? 'Overall score: ' : 'සමස්ත ලකුණු: ') + document.getElementById('overallScore').textContent + '\n\n';
+  out += (lang === 'english' ? 'Source: ICT Grade 10 PDF (uploaded).' : 'මූලාශ්‍රය: ICT 10 ශ්‍රේණියේ PDF (උඩුගත කළ).') + '\n';
+  
+  const blob = new Blob([out], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `${name}_ICT_quick_recap_${lang}.txt`;
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+});
+
+/* NEW: Function to add Scattered Icons (Animals, Toys, Gadgets) */
+function addScatteredIcons() {
+    const floatingIcons = ['🦄', '🎈', '🚀', '🦒', '🐞', '🎨', '🧩', '🪁', '⭐', '🌈'];
+    const fallingGadgets = ['💻', '💾', '🖱️', '🔌', '🖨️', '📱', '💿', '⌨️', '🔋', '⚙️'];
+    const numFloating = 10;
+    const numFalling = 12;
+    const body = document.body;
+
+    // 1. Floating Icons (Toys/Animals)
+    for (let i = 0; i < numFloating; i++) {
+        const icon = document.createElement('div');
+        icon.className = 'float-icon';
+        icon.textContent = floatingIcons[i % floatingIcons.length];
+        
+        // Random position, avoiding the main central area where the quiz is
+        icon.style.left = Math.random() * 100 + 'vw';
+        icon.style.top = Math.random() * 100 + 'vh';
+        
+        // Randomize animation delay and duration for variation
+        icon.style.animationDelay = (Math.random() * 2) + 's';
+        icon.style.animationDuration = (4 + Math.random() * 3) + 's'; // 4-7s
+        body.appendChild(icon);
+    }
+
+    // 2. Falling Gadgets
+    for (let i = 0; i < numFalling; i++) {
+        const gadget = document.createElement('div');
+        gadget.className = 'falling-gadget';
+        gadget.textContent = fallingGadgets[i % fallingGadgets.length];
+        
+        // Random X position
+        gadget.style.left = Math.random() * 100 + 'vw';
+        
+        // Randomize animation delay and duration for variation
+        gadget.style.animationDelay = (Math.random() * 10) + 's'; 
+        gadget.style.animationDuration = (8 + Math.random() * 5) + 's'; // 8-13s
+        body.appendChild(gadget);
+    }
+}
+
+
+/* initialization */
+addScatteredIcons();
+renderUnits('english');
+
+</script>
+</body>
+</html>
